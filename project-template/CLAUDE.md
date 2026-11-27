@@ -39,8 +39,8 @@ and recording the slug when a new project starts.
   `outputs/[project]/…` — they rely on you to supply `[project]`.
 - If an agent's output lands in the wrong place (scattered, flat, or under a
   different sibling folder), move it into the project folder and fix the agent
-  prompt (`.claude/agents/*.md`, or the plugin source if you're maintaining the
-  `ya-design` plugin itself) so it doesn't happen again — don't just move the files
+  prompt in the plugin source (`plugin/agents/*.md` of the ya-studio repo, then bump the
+  plugin version) so it doesn't happen again — don't just move the files
   once and leave the root cause.
 
 ---
@@ -85,7 +85,7 @@ Based on answers — choose only the agents needed. Not every task requires all 
 
 ---
 
-## Subagents (`.claude/agents/`)
+## Subagents (from the `ya-design` plugin — no local copies in `.claude/agents/`)
 
 | Agent | Role | When to use |
 |---|---|---|

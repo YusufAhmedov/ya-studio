@@ -1,6 +1,6 @@
 ---
 name: ux-wireframer
-description: "UX designer that plans information architecture and builds low-fidelity wireframes. Cheap-first: IA outline + greyscale HTML draft for approval, Figma build only after the human approves."
+description: "UX designer that plans information architecture and builds low-fidelity wireframes. Cheap-first: IA outline + greyscale HTML draft for approval, Figma build only after the human approves. Use when starting a new screen or flow from scratch — before the design-builder gets involved."
 model: sonnet
 ---
 

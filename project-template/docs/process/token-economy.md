@@ -8,12 +8,18 @@ after every step, (3) `get_design_context` on huge nodes, (4) unbounded fix-loop
 ## Rules (coordinator enforces these when dispatching)
 
 ### 1. Model per task — the biggest lever
-- **design-builder, design-reviewer, ux-wireframer, ux-copywriter → Sonnet.**
-  Assembly and audit are mechanical: the thinking already happened in the PRD and
-  ds-index. Add `model: sonnet` to their frontmatter. Opus on a builder can cost ~5×
-  more for near-identical output.
-- Keep Opus (or main-thread model) only for: coordinator dialogue, brief/PRD strategy,
-  ambiguous design decisions.
+Default models are fixed in each agent's frontmatter (plugin `agents/*.md`):
+- **Haiku** — `design-lint` (metadata-only structural check, no screenshots).
+- **Sonnet** — `design-builder`, `design-reviewer`, `design-engineer`, `tz-analyst`,
+  `ux-wireframer`, `ux-copywriter`. Assembly and audit are mechanical: the thinking
+  already happened in the PRD and ds-index. Opus on a builder can cost ~5× more for
+  near-identical output.
+- **Opus — only by explicit escalation**, never a frontmatter default. The coordinator
+  passes `model: opus` on the Agent call (it overrides the frontmatter) when: a fix-loop
+  failed round 2 for reasons the report can't explain, the ТЗ is ambiguous / needs design
+  judgment (e.g. reviewer on a complex flow, wireframer on a novel IA), or a
+  non-trivial architecture decision in code. Say why in one line to the user.
+- Coordinator dialogue (brief/PRD strategy) runs on the main-thread model.
 
 ### 2. Read Figma cheap
 - `get_metadata` (sparse outline) FIRST; `get_design_context` only on small, specific

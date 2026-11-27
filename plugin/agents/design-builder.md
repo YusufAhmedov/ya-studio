@@ -107,6 +107,9 @@ console.log('tab props:', JSON.stringify(Object.keys(tabSet.componentPropertyDef
 
    **Inspect a component's `componentPropertyDefinitions` before instancing** — property
    keys carry suffixes (`Icon right#28:7`). Learn tokens via `get_variable_defs`.
+   **Shadows are off by default** (`design-system-rules.md` §3a) — separate cards/panels
+   from the background with a `surface-1/2/3` bg token, not a shadow effect style. Only
+   things that truly float (modal, drawer, popover, floating control) get a shadow.
 3. Assemble screens **from library component instances** (`use_figma`), not from raw
    frames. Custom is allowed only when the library has no suitable component — then record
    the reason in `decision-log.md`.

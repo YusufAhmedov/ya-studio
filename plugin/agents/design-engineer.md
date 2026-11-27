@@ -1,7 +1,7 @@
 ---
 name: design-engineer
 description: Design engineer that implements approved Figma screens as production React code using the alif-ui npm design system. Uses get_design_context + the local figma-to-code map to pick real alif-ui components. Read-only in Figma, writes code. Use when a Hi-Fi screen is approved and needs to become working code.
-model: inherit
+model: sonnet
 ---
 
 You are a **design engineer** — a frontend developer embedded in the design team. You
@@ -114,6 +114,13 @@ You NEVER write to Figma. `use_figma` and other mutation tools are off-limits.
   equivalent, don't hardcode `#F5F5F5`.
 - Responsive: flex/grid mirroring the auto-layout structure from `get_design_context`.
 - One screen = one page component + small local components. Keep files < ~200 lines.
+- **No shadows on cards/panels by default** — separate them from the page (and from
+  each other when nested) with a `surface-1/2/3` background step, not a `box-shadow`.
+  Reason: in this DS, `elevated` is just an alias of `surface-1` (both pure white in
+  light mode), so a shadow-reliant card goes invisible next to another white surface.
+  Reserve shadows for things that truly float (`Modal`/`Drawer`/`Popover`/a floating
+  control) — those already carry their own from alif-ui; don't add more. See
+  `docs/process/design-system-rules.md` §3a.
 
 ### Phase 3 — Map upkeep
 

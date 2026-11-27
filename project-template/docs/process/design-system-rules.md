@@ -58,6 +58,28 @@ Hardcoded hex (`#0A7D56`), arbitrary pixels, eyeballed sizes are violations.
 
 ---
 
+## 3a. Shadows — off by default
+
+**Rule.** Don't apply a shadow/elevation effect style to a card, panel, or container
+by default. Separate surfaces from each other and from the page background using the
+**background token** (`surface-1` / `surface-2` / `surface-3`, lighter or darker than
+whatever it sits on), not a drop shadow. A shadow is only justified for something that
+genuinely floats above the layout and must look detached from it — a modal, a drawer, a
+popover/dropdown, a floating action control. A card sitting in the normal document flow
+never gets one, even if the DS has `shadow/xs`…`shadow/xl` effect styles available.
+
+**Why:** decision 25.08.2026 (Taom «Кабинет ресторана»). `elevated` in Tokens 2.0 is a
+plain alias of `surface-1` — in light mode both resolve to pure white — so a card that
+relied on `elevated + shadow/xs` for definition became an invisible white rectangle the
+moment the shadow was dropped, or collided with another white element right next to it.
+Background-token contrast doesn't have this failure mode and reads as flatter, more
+current UI regardless.
+
+**If asked to add a shadow to a card** — don't, by default; ask first or point back to
+this rule. This applies **project-wide**, not only to the project where it was decided.
+
+---
+
 ## 4. Structure & hygiene
 
 - **Auto-layout** on containers (no eyeballed absolute positioning). Floating elements
